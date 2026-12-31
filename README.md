@@ -1,5 +1,11 @@
 # Moonhouse Curling
 
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/MAIOAO/moonhouse-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/MAIOAO/moonhouse-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+
+Entered in [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) on make.fun.
+
 A floodlit, four-end curling match against a rival skip who guards,
 freezes and takes out. Static files only: open `game/index.html` through
 any static server and play offline.
