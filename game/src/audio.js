@@ -102,4 +102,36 @@ export class SoundKit {
   click() {
     this.tone(840, 0.05, 'square', 0.035);
   }
+
+  // Crowd swell for a big take-out: filtered noise that rises and falls.
+  cheer(big = false) {
+    if (!this.ctx || this.muted) return;
+    const t = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer();
+    src.loop = true;
+    const filter = this.ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(700, t);
+    filter.frequency.exponentialRampToValueAtTime(1300, t + 0.35);
+    filter.Q.value = 0.55;
+    const g = this.ctx.createGain();
+    const peak = big ? 0.3 : 0.17;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (big ? 1.9 : 1.1));
+    src.connect(filter).connect(g).connect(this.master);
+    src.start(t, Math.random() * 0.4);
+    src.stop(t + (big ? 2 : 1.2));
+  }
+
+  // Trophy fanfare: a little brass-ish arpeggio, all oscillators.
+  fanfare() {
+    if (!this.ctx || this.muted) return;
+    const notes = [523, 659, 784, 1047, 784, 1047];
+    notes.forEach((freq, i) => {
+      setTimeout(() => this.tone(freq, i === notes.length - 1 ? 0.7 : 0.24, 'triangle', 0.16), i * 165);
+    });
+    this.cheer(true);
+  }
 }
